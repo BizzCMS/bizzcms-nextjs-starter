@@ -1,0 +1,56 @@
+# Publishes the site on GitHub Pages.
+# Runs on every push to main, by hand (Actions › GitHub Pages › Run workflow) and when BizzCMS calls
+# https://api.github.com/repos/<owner>/<repo>/dispatches (Admin › Plugins › Webhooks, with a GitHub token).
+# Setup: Settings › Pages › Source: GitHub Actions; Settings › Secrets and variables › Actions:
+# secret BIZZCMS_API_KEY, variables BIZZCMS_URL and SITE_NAME. Details in README.md, "Put it online".
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [bizzcms]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One build at a time; a newer change replaces a build that is still waiting.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: pages
+        uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          BIZZCMS_URL: ${{ vars.BIZZCMS_URL }}
+          BIZZCMS_API_KEY: ${{ secrets.BIZZCMS_API_KEY }}
+          SITE_NAME: ${{ vars.SITE_NAME }}
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

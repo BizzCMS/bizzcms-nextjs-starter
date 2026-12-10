@@ -1,0 +1,28 @@
+{
+  "name": "bizzcms-nextjs-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A fast static website built with Next.js that reads its pages and posts from BizzCMS. Deploys to Vercel, Netlify or any static host.",
+  "homepage": "https://bizzcms.com",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "npx serve@14 out",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
