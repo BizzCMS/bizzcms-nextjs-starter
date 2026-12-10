@@ -74,7 +74,7 @@ The site is plain files in `out/`, so any static host works.
 - **GitHub Pages**: the workflow `.github/workflows/github-pages.yml` builds and publishes the site. In your copy of the repository:
   1. Settings › Pages › Source: **GitHub Actions**.
   2. Settings › Secrets and variables › Actions: secret `BIZZCMS_API_KEY`; on the Variables tab `BIZZCMS_URL` and, if you want, `SITE_NAME`.
-  3. Actions › GitHub Pages › **Run workflow**. The site appears at `https://<user>.github.io/<repo>/`; every link already works in that sub-folder.
+  3. Actions › GitHub Pages › **Run workflow** (until `BIZZCMS_URL` is set, the workflow skips the build). The site appears at `https://<user>.github.io/<repo>/`; every link already works in that sub-folder.
 
 ## 4. Rebuild on every publish
 

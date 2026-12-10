@@ -24,6 +24,8 @@ concurrency:
 
 jobs:
   build:
+    # Skipped until the repository is set up (variable BIZZCMS_URL), so a fresh copy shows no failed runs.
+    if: ${{ vars.BIZZCMS_URL != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
